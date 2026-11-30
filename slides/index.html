@@ -1312,8 +1312,8 @@
 
   // Replays are created when their slide is first shown, and paused when you leave it.
   // Speed and longest pause: data-speed (default 1, real time) and data-idle (default 3 s) on the slide;
-  // people need time to read. The thinking is already squeezed out of the cast. On a replay slide Space plays and pauses, and a click never moves on. Once you click into the
-  // player, all keys go to it (arrows seek); PageDown/PageUp (or a presenter remote) always move on.
+  // people need time to read. The thinking is already squeezed out of the cast (squeeze-cast, 0.5 s).
+  // On a replay slide Space and a click on the terminal play and pause; arrows still change slides.
   const players = new Map();
   const playing = new Map();
   function startReplay(slide) {
@@ -1330,17 +1330,16 @@
     players.set(slide, player);
   }
 
+  // Captured before the player sees it: arrows, PageUp/PageDown and Enter always change the slide,
+  // also after a click into a replay; Space plays and pauses a replay. Other keys reach the player.
   document.addEventListener('keydown', (event) => {
     const slide = slides[current];
-    if (slide.classList.contains('replay')) {
-      const toPlayer = event.target.closest && event.target.closest('.player');
-      if (toPlayer && !['PageDown', 'PageUp'].includes(event.key)) return;   // the player handles it
-      if (event.key === ' ') {
-        const player = players.get(slide);
-        if (player) playing.get(slide) ? player.pause() : player.play();
-        event.preventDefault();
-        return;
-      }
+    if (slide.classList.contains('replay') && event.key === ' ') {
+      const player = players.get(slide);
+      if (player) playing.get(slide) ? player.pause() : player.play();
+      event.preventDefault();
+      event.stopPropagation();
+      return;
     }
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(event.key)) show(current + 1);
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(event.key)) show(current - 1);
@@ -1351,10 +1350,17 @@
     } else if (event.key === 'n' || event.key === 'N') document.body.classList.toggle('show-notes');
     else return;
     event.preventDefault();
+    event.stopPropagation();
+  }, true);
+  // A click moves on, except a click on a link or on a replay's terminal (.ap-player; the .player
+  // box around it is almost the whole slide). Whether the click is on it is decided on pointerdown: the player removes its start button while handling the
+  // click, so by then the clicked element is no longer inside it.
+  let inPlayer = false;
+  document.addEventListener('pointerdown', (event) => { inPlayer = !!event.target.closest('.ap-player'); }, true);
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('a') || inPlayer) return;
+    show(current + 1);
   });
-  // A click moves on, except on a replay slide: there clicks belong to the player. (Checking the
-  // clicked element is not enough, the player removes its start button while handling the click.)
-  document.addEventListener('click', (event) => { if (event.target.closest('a')) return; if (!slides[current].classList.contains('replay')) show(current + 1); });
   window.addEventListener('resize', fit);
 
   fit();

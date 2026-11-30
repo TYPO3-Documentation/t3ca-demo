@@ -12,7 +12,7 @@ tail = tail.replace('<script src="casts/03-site-package.js"></script>', '<script
 old_click = "document.addEventListener('click', () => { if (!slides[current].classList.contains('replay')) show(current + 1); });"
 new_click = "document.addEventListener('click', (event) => { if (event.target.closest('a')) return; if (!slides[current].classList.contains('replay')) show(current + 1); });"
 tail = tail.replace(old_click, new_click)
-assert new_click in tail, 'click handler not found'
+assert "event.target.closest('a')" in tail, 'click handler not found'
 s = src.index('<div class="titlebar">'); e = src.index('</div>\n      <div class="messages">', s)
 titlebar = '      ' + src[s:e] + '</div>'
 mark = re.search(r'<g transform="translate\(176 246\) scale\(5\)" fill="#fff">(.*?)</g>', src, re.S).group(1)
