@@ -70,11 +70,11 @@ S.append('''  <section class="words">
   </section>
 
 ''')
-S.append(picture('benny-tunnel.jpg', 'Benny crawling out of a play tunnel', 'Where were we? Claudia built the contact form. Today: a bug, choosing extensions, content elements for editors, events, a second language. And Benny instead of Halma.'))
+S.append(picture('benny-tunnel.jpg', 'Benny crawling out of a play tunnel', 'Where were we? Claudia built the contact form. Today: a bug, choosing extensions, content elements for editors, events, a second language. And Benny instead of Halma.', caption='Part <em>two</em>'))
 
 # --- 08: a bug report
 S.append('  <!-- ================= 08: a bug report ================= -->\n\n')
-S.append(picture('typo3-decision-dice.jpg', 'The TYPO3 decision dice: Clear the cache, Works on my machine, Core bug', 'Debugging the classic way: roll the dice. Clear the cache? Works on my machine? Core bug?'))
+S.append(picture('typo3-decision-dice.jpg', 'The TYPO3 decision dice: Clear the cache, Works on my machine, Core bug', 'Debugging the classic way: roll the dice. Clear the cache? Works on my machine? Core bug?', caption='Debugging by <em>chance</em>'))
 S.append('''  <section class="picture">
     <img src="screens/error-page-typo3.png" alt="TYPO3's built-in error page: 404, Page Not Found, Request parameters could not be validated (&amp;cHash empty)">
     <aside class="notes">What I saw after searching for "water": TYPO3's built-in error page, the whole page. Read the small print: "Request parameters could not be validated (&amp;cHash empty)". The cause is right there.</aside>
@@ -101,7 +101,7 @@ S.append(shot('error-page-site.png', 'The Page not found page in the Mto Safi de
 
 # --- 09: choosing an extension
 S.append('  <!-- ================= 09: choosing an extension ================= -->\n\n')
-S.append(picture('dogdancing/menzigen-2024-072A3375.jpg', 'Lina sitting, one hand raised: wait. Benny lying in front of her', 'Choosing an extension: wait, and ask before you install.'))
+S.append(picture('dogdancing/menzigen-2024-072A3375.jpg', 'Lina sitting, one hand raised: wait. Benny lying in front of her', 'Choosing an extension: wait, and ask before you install.', caption='Choosing an <em>extension</em>'))
 S.append(chat([('me', 'How would you recommend to implement the search?'),
                ('claudia', 'I\'d use <mark>ke_search</mark> (version 7.5.0 on TER, works with TYPO3 13 and 14).')],
               'Stage 09. A recommendation with a version and a reason. Now the questions a project lead asks.',
@@ -157,7 +157,7 @@ S.append(live('t3ca-14.ddev.site/search?q=market', 'The search on the finished s
 
 # --- 06/07: content elements
 S.append('  <!-- ================= 06/07: content elements ================= -->\n\n')
-S.append(picture('dogdancing/munsingen-2025-2.jpg', 'Halma in mid-air with a ball in her mouth', 'Content elements: let editors do it.'))
+S.append(picture('dogdancing/munsingen-2025-2.jpg', 'Halma in mid-air with a ball in her mouth', 'Content elements: let editors do it.', caption='Content for <em>editors</em>'))
 S.append(shot('design-index.png', 'The home page of the static design: slider, service tiles, news, events',
               'The home page in the design: a slider, service tiles, news, events, a newsletter sign-up. After the site package, TYPO3 showed only the news.'))
 S.append(chat([('me', 'The home page only shows the news. In the design it also has a slider, service tiles, events and a newsletter sign-up. What do I need for that?'),
@@ -184,7 +184,7 @@ S.append(live('t3ca-07.ddev.site/typo3', 'The backend: Page module, the home pag
 
 # --- 13: events
 S.append('  <!-- ================= 13: events ================= -->\n\n')
-S.append(picture('dogdancing/stgallen-2025-tournament-DSC_6184.jpg', 'Halma jumping into Lina\'s arms at a dog dancing tournament, under the banner Gemeinschaft Dogdance Schweiz', 'Events. A tournament is an event too: the Swiss dog dancing community.'))
+S.append(picture('dogdancing/stgallen-2025-tournament-DSC_6184.jpg', 'Halma jumping into Lina\'s arms at a dog dancing tournament, under the banner Gemeinschaft Dogdance Schweiz', 'Events. A tournament is an event too: the Swiss dog dancing community.', caption='<em>Events</em>'))
 S.append(chat([('me', 'where are the events displayed at?'),
                ('me', 'what technique should we use to display them?'),
                ('claudia', "I recommend <mark>georgringer/eventnews</mark>. It extends the news extension with events. It runs on your versions: 7.2.0 requires TYPO3 13.4 or 14.3.")],
@@ -206,7 +206,7 @@ S.append(live('t3ca-13.ddev.site', 'The events on the home page, a multi-day eve
 
 # --- 14: a second language
 S.append('  <!-- ================= 14: a second language ================= -->\n\n')
-S.append(picture('winter-selfie-halma.jpg', 'Lina and Halma on a snowy morning', 'A second language.'))
+S.append(picture('winter-selfie-halma.jpg', 'Lina and Halma on a snowy morning', 'A second language.', caption='A second <em>language</em>'))
 S.append(chat([('me', 'we still need the language menu'),
                ('claudia', 'The language menu now works. The header\'s top bar links to the <mark>Kiswahili version of the current page</mark>, and on a Kiswahili page it links back to English.')],
               'Stage 14. The design had a "Kiswahili" link from the start; it led nowhere. Claudia added the language to the site configuration, translated page titles and URLs, and the home page.',
