@@ -26,6 +26,8 @@
   pre code { background: none; padding: 0; }
   blockquote { margin: 0 0 3mm; padding: 2mm 4mm; border-left: 1mm solid var(--orange); background: #fff6ec; break-inside: avoid; }
   blockquote p { margin: 0; }
+  blockquote.ai { margin-left: 8mm; border-left-color: var(--green); background: #eef5f1; }
+  blockquote.ai p + p { margin-top: 1.5mm; }
   .who { font-size: 9pt; font-weight: 700; color: var(--grey); text-transform: uppercase; letter-spacing: 0.05em; }
   figure { margin: 3mm 0 4mm; break-inside: avoid; }
   figure svg { display: block; width: 100%; height: auto; }
@@ -39,18 +41,46 @@
   .take b { display: block; color: var(--green); font-size: 12pt; }
   a { color: var(--green); }
   .keep { break-inside: avoid; }
+  .toc { list-style: none; padding: 0; margin: 0 0 2mm; columns: 2; column-gap: 8mm; }
+  .toc li { margin: 0 0 0.8mm; break-inside: avoid; }
+  .toc a, .toc-part a { text-decoration: none; color: #111; }
+  .toc .n { color: var(--orange); font-weight: 700; display: inline-block; width: 6mm; }
+  .toc-part { margin: 2mm 0 1mm; font-weight: 700; color: var(--green); }
+  .toc-part a { color: var(--green); }
   .small { font-size: 9.5pt; color: var(--grey); }
 </style>
 </head>
 <body>
 
 <h1>AI meets TYPO3</h1>
-<p class="byline">From prompt to site package, grounded in the official docs · TYPO3 Camp Africa 2026, Diani · Lina Wolf</p>
+<p class="byline">Part 1: from prompt to site package, grounded in the official docs · Part 2: thinking like a TYPO3 developer · TYPO3 Camp Africa 2026, Diani · Lina Wolf</p>
 
-<p>In the talk an AI agent, Claudia, built a TYPO3 site for Mto Safi, a fictional municipality on the
+<p>In the talks an AI agent, Claudia, built a TYPO3 site for Mto Safi, a fictional municipality on the
 Kenyan coast, from a static HTML design. Every step is recorded and lives in the repository
 <a href="https://github.com/TYPO3-Documentation/t3ca-demo">github.com/TYPO3-Documentation/t3ca-demo</a>.
-This handout collects what to take home.</p>
+This handout collects what to take home from both talks.</p>
+
+<nav>
+<p class="toc-part"><a href="#part1">Part 1: from prompt to site package</a></p>
+<ol class="toc">
+  <li><a href="#s1"><span class="n">1</span> Where to run your AI</a></li>
+  <li><a href="#s2"><span class="n">2</span> Name the TYPO3 version</a></li>
+  <li><a href="#s3"><span class="n">3</span> MCP and the TYPO3 Dev Companion</a></li>
+  <li><a href="#s4"><span class="n">4</span> A theme is a site package</a></li>
+  <li><a href="#s5"><span class="n">5</span> Ask first, you decide, check</a></li>
+</ol>
+<p class="toc-part"><a href="#part2">Part 2: thinking like a TYPO3 developer</a></p>
+<ol class="toc">
+  <li><a href="#s6"><span class="n">6</span> Ask for the cause before the fix</a></li>
+  <li><a href="#s7"><span class="n">7</span> Check the extension, not just the feature</a></li>
+  <li><a href="#s8"><span class="n">8</span> Build for editors, not for the template</a></li>
+  <li><a href="#s9"><span class="n">9</span> Test it like a visitor</a></li>
+  <li><a href="#s10"><span class="n">10</span> A second language</a></li>
+</ol>
+<p class="toc-part"><a href="#s11">11 Everything is in the repository</a></p>
+</nav>
+
+<h3 id="part1">Part 1</h3>
 
 <div class="take">
   <div><b>Chat in the terminal.</b>Your AI as a colleague, with a name. Look at the result in your IDE.</div>
@@ -59,9 +89,9 @@ This handout collects what to take home.</p>
   <div><b>Check the result.</b>Read the report, look at the site and the mails yourself.</div>
 </div>
 
-<h2><span class="n">1</span> Where to run your AI</h2>
+<h2 id="s1"><span class="n">1</span> Where to run your AI</h2>
 <figure>
-  <svg viewBox="0 0 900 250" role="img" aria-label="Browser, IDE and terminal">
+  <svg viewBox="0 0 900 268" role="img" aria-label="Browser, IDE and terminal">
     <g font-family="Source Sans 3, sans-serif" font-size="20" text-anchor="middle">
       <g transform="translate(20 20)">
         <rect width="260" height="160" rx="10" fill="#fff" stroke="#111" stroke-width="3"/>
@@ -101,9 +131,9 @@ This handout collects what to take home.</p>
     Give yours a name; mine is Claudia.</li>
 </ul>
 
-<h2><span class="n">2</span> Name the TYPO3 version</h2>
+<h2 id="s2"><span class="n">2</span> Name the TYPO3 version</h2>
 <figure>
-  <svg viewBox="0 0 900 170" role="img" aria-label="Timeline: the AI knows v12 and v13; its knowledge ends before v14">
+  <svg viewBox="0 0 900 180" role="img" aria-label="Timeline: the AI knows v12 and v13; its knowledge ends before v14">
     <g font-family="Source Sans 3, sans-serif" text-anchor="middle">
       <line x1="40" y1="90" x2="560" y2="90" stroke="#111" stroke-width="10" stroke-linecap="round"/>
       <line x1="560" y1="90" x2="860" y2="90" stroke="#8a9690" stroke-width="5" stroke-dasharray="14 12"/>
@@ -126,7 +156,7 @@ can't, and a local model (for example OpenCode with Ollama) usually has no inter
   <li><b>Or connect the official docs</b> through MCP, see the next section.</li>
 </ul>
 
-<h2><span class="n">3</span> MCP and the TYPO3 Dev Companion</h2>
+<h2 id="s3"><span class="n">3</span> MCP and the TYPO3 Dev Companion</h2>
 <figure>
   <svg viewBox="0 0 900 220" role="img" aria-label="Several AI tools connect through MCP to tools like the TYPO3 docs">
     <g font-family="Source Sans 3, sans-serif" font-size="18" text-anchor="middle">
@@ -161,10 +191,12 @@ AI session afterwards. Manual: <a href="https://typo3.github.io/dev-companion/">
 <div class="keep">
 <p>Check that it works, and ask what it did:</p>
 <blockquote><p class="who">Lina</p><p>Which icon identifier is the right one for a delete button in the TYPO3 backend?</p></blockquote>
+<blockquote class="ai"><p class="who">Claudia</p><p>Use <code>actions-delete</code> (the trash can icon). I looked it up in this installation's backend icon registry and it is registered there. …</p></blockquote>
 <blockquote><p class="who">Lina</p><p>Which tools did you call?</p></blockquote>
+<blockquote class="ai"><p class="who">Claudia</p><p>… <code>typo3_icon_lookup</code> with <code>query: "delete"</code>. It searched this installation's backend icon registry and returned <code>actions-delete</code> as the top match …</p></blockquote>
 </div>
 
-<h2><span class="n">4</span> A theme is a site package</h2>
+<h2 id="s4"><span class="n">4</span> A theme is a site package</h2>
 <p>What WordPress calls a theme, TYPO3 calls a <b>site package</b>: an extension with the page layouts, the Fluid
 templates (TYPO3's Twig or Blade), CSS and JavaScript, and the site's settings, under version control.</p>
 <ul>
@@ -176,8 +208,9 @@ templates (TYPO3's Twig or Blade), CSS and JavaScript, and the site's settings, 
 </ul>
 <blockquote><p class="who">Lina, stage 03</p><p>How should I turn the static design in design/ into a TYPO3 v14 site
 package? What are the options, and which do you suggest and why?</p></blockquote>
+<blockquote class="ai"><p class="who">Claudia, stage 03</p><p><b>1. Write a small sitepackage by hand (recommended).</b> … You only have the files you need … <b>2. Generate it with the Site Package Builder at get.typo3.org, then trim it.</b> … It creates many empty files … You'd delete and move about as much as you'd write. …</p></blockquote>
 
-<h2><span class="n">5</span> Ask first, you decide, check</h2>
+<h2 id="s5"><span class="n">5</span> Ask first, you decide, check</h2>
 <p>The prompts that worked best in the recordings were short questions, typos included. Ask for options and
 reasons, choose, then say "go":</p>
 <ul>
@@ -186,10 +219,11 @@ reasons, choose, then say "go":</p>
   <li><code>who maintains ke_search?</code> · <code>what does it cost?</code> · <code>is there a free option?</code></li>
   <li><code>try installing the project fresh, do the import scripts etc work?</code></li>
 </ul>
-<h3>What a human caught in the recordings</h3>
+<h3>What came out in the recordings</h3>
 <table>
   <tr><th>What happened</th><th>How it came out</th></tr>
-  <tr><td>A news item dated <b>2062</b>; the AI read it as 2026 without asking.</td><td>Its own report said so. Read the report.</td></tr>
+  <tr><td>A news item dated <b>2062</b> in the municipality's document.</td><td>The AI spotted it by itself while planning and said the municipality should fix it. When importing, it changed it to 2026 on its own instead of asking, and said so in its report. Read the report.</td></tr>
+  <tr><td>The AI used the unsafe <code>f:format.raw</code> for a link in a Fluid template.</td><td>It caught its own mistake while building and removed it, unasked.</td></tr>
   <tr><td>A setup command created a second copy of the whole page tree.</td><td>The AI had taken a snapshot before and restored it.</td></tr>
   <tr><td>The copy of the contact form to the sender could send spam to any address.</td><td>The AI found its own flaw, because it was asked about security.</td></tr>
   <tr><td>After a spam protection extension, all mails had TYPO3's system layout.</td><td>The human saw it in the mails; the AI had not checked.</td></tr>
@@ -199,10 +233,94 @@ reasons, choose, then say "go":</p>
 Personal Data Protection Proclamation, Nigeria's NDPA, South Africa's POPIA, the GDPR…), what the privacy policy says,
 how long messages are kept: the site owner decides, not the AI.</p>
 
-<h2><span class="n">6</span> Everything is in the repository</h2>
+
+<h2 id="part2">Part 2: thinking like a TYPO3 developer</h2>
+<p>The second talk went deeper into stages 06 to 14: a bug report, choosing extensions, content elements, events,
+and a second language.</p>
+<div class="take">
+  <div><b>Ask for the cause before the fix.</b>Understand the bug, then let the AI change code.</div>
+  <div><b>Check the extension, not just the feature.</b>Maintainer, cost, versions, and a way out.</div>
+  <div><b>Build for editors, not for the template.</b>Content elements with fields, not markup in Fluid.</div>
+  <div><b>Test it like a visitor.</b>The AI tests pages; you test the way through them.</div>
+</div>
+
+<h2 id="s6"><span class="n">6</span> Ask for the cause before the fix</h2>
+<blockquote><p class="who">Lina, stage 08</p><p>when I click on the search button an error page appears</p></blockquote>
+<blockquote class="ai"><p class="who">Claudia</p><p><b>Cause:</b> The header search form sends the search term as a <code>q</code> parameter in the URL. … TYPO3 rejects any URL that has an unknown parameter but no <code>cHash</code> (a security checksum on URL parameters). …</p><p><b>Fix:</b> I added <code>q</code> to the parameters TYPO3 leaves out of that check …</p></blockquote>
+<p>Claudia changed the code straight away, because I had not asked her to explain first. That was harmless here.
+On a real site, add the sentence from the tutorial:</p>
+<blockquote><p class="who">The prompt from the tutorial</p><p>Find the cause and explain it to me before you change anything.</p></blockquote>
+<p>The cause was also in the small print of TYPO3's error page: <i>Request parameters could not be validated (&amp;cHash
+empty)</i>. TYPO3 signs the parameters of a URL with a <b>cHash</b>, so that nobody can fill the page cache with
+endless variants of a page. A search form sends a new parameter with every search, so its parameter is excluded:</p>
+<pre><code>$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'][] = 'q';</code></pre>
+<p>Testing a made-up URL (<code>/apple-tree</code>) then led to TYPO3's <b>error handling per site</b>: a "Page not
+found" page in the site's design, which editors maintain, set in the site configuration. It still answers with
+HTTP status 404. Docs: <a href="https://docs.typo3.org/search/search?q=cHash">cHash</a>,
+<a href="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/SiteHandling/ErrorHandling.html">Error handling</a>.</p>
+
+<h2 id="s7"><span class="n">7</span> Check the extension, not just the feature</h2>
+<p>The questions a project lead asks are the right prompts (stage 09, the search):</p>
+<ul>
+  <li><code>How would you recommend to implement the search?</code></li>
+  <li><code>who maintains ke_search?</code> · <code>what does it cost?</code> · <code>is there a free option?</code></li>
+  <li><code>Our other websites are using solr I believe</code> · <code>what core version would we need</code></li>
+  <li><code>Can we go with ke_search now and replace it with solr later?</code></li>
+</ul>
+<table class="keep">
+  <tr><th>Check</th><th>Why</th></tr>
+  <tr><td>Maintainer</td><td>Who fixes it next year? Look at the last releases on <a href="https://extensions.typo3.org">extensions.typo3.org</a> (stage 13: "is it still actively maintained?").</td></tr>
+  <tr><td>Cost</td><td>ke_search is free; a premium version adds features such as autocomplete. Solr indexes PDFs only with a paid add-on.</td></tr>
+  <tr><td>Versions</td><td>Which TYPO3 versions, and which server versions (Solr) does it need?</td></tr>
+  <tr><td>Way out</td><td>How do you replace it later? Keep the free features and the same filter values.</td></tr>
+</table>
+<p style="break-after: avoid;">Some of the answers:</p>
+<blockquote class="ai"><p class="who">Claudia, on "what does it cost?"</p><p>The base extension costs nothing … <b>ke_search premium: 890 €</b> … Autocomplete, "Did you mean…?", synonyms … For this demo the free base version is enough.</p></blockquote>
+<p style="break-after: avoid;">Bring the context the AI cannot know, such as what your other websites already run:</p>
+<blockquote><p class="who">Lina</p><p>Our other websites are using solr I believe</p></blockquote>
+<blockquote class="ai"><p class="who">Claudia</p><p>That changes my recommendation. … if your team already runs Solr and knows it, that cost is mostly paid. I haven't checked your other projects (I stay inside this one) …</p><p>(One answer later, unasked:) <b>Correction to my last answer:</b> … the extension that puts files from fileadmin into the index, EXT:solrfal, is a paid funding-contribution extension.</p></blockquote>
+
+<h2 id="s8"><span class="n">8</span> Build for editors, not for the template</h2>
+<p>The design's home page has tiles and a slider. Written into the Fluid template, only a developer can change
+them. As <b>content elements</b> with fields and child records (stages 06 and 07), editors sort, hide, and
+translate them in the backend, and each one has a preview there.</p>
+<blockquote><p class="who">Lina, stage 06</p><p>The home page only shows the news. In the design it also has a slider,
+service tiles, events and a newsletter sign-up. What do I need for that?</p></blockquote>
+<blockquote><p class="who">Lina, stage 06</p><p>That sounds like a lot. What should I start with, and why?</p></blockquote>
+<blockquote class="ai"><p class="who">Claudia</p><p>Start with the <b>service tiles</b> … It sets up the pattern for the slider. … That order goes from no decisions to the most decisions, so nothing waits on an answer you haven't given yet.</p></blockquote>
+<p class="small">Docs: <a href="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/ContentElements/Index.html">Content elements &amp; plugins</a>. The same
+idea for the land rates calculator (stage 15): the rates are records, so the revenue office changes them every
+year, not a developer.</p>
+
+<h2 id="s9"><span class="n">9</span> Test it like a visitor</h2>
+<p>The AI tests single pages. The bugs in the recordings were on the way between them:</p>
+<table>
+  <tr><th>What a human did</th><th>What it found</th></tr>
+  <tr><td>Clicked the breadcrumb on an event (stage 13)</td><td>It showed "News", not the event's own page.</td></tr>
+  <tr><td>Typed a made-up URL (stage 08)</td><td>The same error page as the search, not a 404 page.</td></tr>
+  <tr><td>Searched for "ardhi" on the Kiswahili site (stage 14)</td><td>No result: the search only indexed translated content.</td></tr>
+  <tr><td>Searched for "new" (stage 09)</td><td>No result: MySQL's full-text index skips words under four letters.</td></tr>
+</table>
+
+<h2 id="s10"><span class="n">10</span> A second language</h2>
+<blockquote><p class="who">Lina, stage 14</p><p>we still need the language menu</p></blockquote>
+<ul>
+  <li><b>The TYPO3 way:</b> languages per site in the site configuration, translations as records, labels in XLF
+    files, the contact form translated through XLF keys too (text in the form's YAML is never translated).</li>
+  <li><b>Languages TYPO3 does not know</b>, such as Kiswahili (<code>sw</code>) or Amharic (<code>am</code>), are
+    registered in the site package, otherwise the labels stay English.</li>
+  <li><b>Right to left:</b> TYPO3 knows Arabic and sets <code>dir="rtl"</code> on the page by itself. The work is in
+    the CSS: logical properties such as <code>margin-inline-start</code> instead of <code>margin-left</code>.</li>
+  <li><b>The AI writes a draft</b>; a native speaker checks it.</li>
+</ul>
+<p class="small">Docs: <a href="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/SiteHandling/AddLanguages.html">Adding languages</a>,
+<a href="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ApiOverview/Localization/ManagingTranslations.html">Managing translations</a>.</p>
+
+<h2 id="s11"><span class="n">11</span> Everything is in the repository</h2>
 <p><a href="https://github.com/TYPO3-Documentation/t3ca-demo">github.com/TYPO3-Documentation/t3ca-demo</a>: the design
-in <code>demo/design/</code>, the TYPO3 project in <code>demo/</code> (one git tag per stage), and for every stage the
-recording, the database, and <code>dialogue.md</code> with the prompts and the answers.</p>
+in <code>design/</code>, the TYPO3 project (one git tag per stage), the slides of both talks, and for every stage
+the recording, the database, <code>dialogue.md</code> with all prompts and Claudia's full answers, and <code>notes.md</code>
+with what to look out for.</p>
 <table>
   <tr><th>Stage</th><th>What happens</th></tr>
   <tr><td>01, 02</td><td>TYPO3 with DDEV and Composer; connecting the Dev Companion</td></tr>
@@ -216,15 +334,17 @@ recording, the database, and <code>dialogue.md</code> with the prompts and the a
   <tr><td>12</td><td>The contact form: privacy, spam protection</td></tr>
   <tr><td>13</td><td>Events; past events disappear by themselves</td></tr>
   <tr><td>14</td><td>A second language: Kiswahili</td></tr>
+  <tr><td>15</td><td>The land rates calculator, with rates editors can change</td></tr>
 </table>
-<pre><code>git clone -b presenter https://github.com/TYPO3-Documentation/t3ca-demo.git t3ca-2026
-git clone https://github.com/TYPO3-Documentation/t3ca-demo.git t3ca-2026/demo
-cd t3ca-2026
+<pre><code>git clone https://github.com/TYPO3-Documentation/t3ca-demo.git t3ca-demo
+git clone https://github.com/TYPO3-Documentation/t3ca-demo.git t3ca-demo/demo
+cd t3ca-demo
 ./stage play 12     # replay the recording of stage 12
 ./stage go 12       # put the site in demo/ in the state of stage 12</code></pre>
-<p class="small">The branch <code>presenter</code> holds the recordings and the <code>stage</code> script, <code>main</code>
-the TYPO3 project. The README explains the setup.</p>
-<p class="small">The online workshop for participants will be announced in the GitHub Discussions of the repository.</p>
+<p class="small">The <code>stage</code> script switches the second clone in <code>demo/</code> between the stages.
+The README explains the setup.</p>
+<p class="small">Questions, and the online workshop for participants: the
+<a href="https://github.com/TYPO3-Documentation/t3ca-demo/discussions">GitHub Discussions</a> of the repository.</p>
 
 </body>
 </html>
