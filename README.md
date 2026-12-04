@@ -57,9 +57,9 @@ the commands and the official links. `handout/make-pdf` writes it from `handout/
 Both parts live in https://github.com/TYPO3-Documentation/t3ca-demo:
 
 - `main` and the `stage-*` tags hold `demo/`, the TYPO3 project.
-- `presenter` holds this folder: `./stage`, the recordings and the database
-  exports. The presenter notes (`stages/*/notes.md`) stay local until after the
-  talk.
+- `presenter` holds this folder: `./stage`, the recordings, the database
+  exports, the presenter notes (`stages/*/notes.md`), the slides of both talks,
+  and the handout.
 
 To set it up on another machine:
 
