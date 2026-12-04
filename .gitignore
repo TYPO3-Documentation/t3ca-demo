@@ -6,3 +6,14 @@ nbproject
 /vendor
 /public/*
 !/public/.htaccess
+
+# The talk material (slides/, stages/, the scripts) shares this branch.
+# ./stage works on a second clone of this repository in demo/.
+/demo/
+# Photos for the talk (colleagues, dogs): shown on stage, not published here.
+/slides/images/
+# Running copies of the stages for the talk (./live-sites): built locally, not published.
+/live/
+# Printed speaker notes (./print-notes): spoilers, not published.
+/speaker-notes.pdf
+/speaker-notes-part2.pdf
