@@ -17,7 +17,7 @@ s = src.index('<div class="titlebar">'); e = src.index('</div>\n      <div class
 titlebar = '      ' + src[s:e] + '</div>'
 mark = re.search(r'<g transform="translate\(176 246\) scale\(5\)" fill="#fff">(.*?)</g>', src, re.S).group(1)
 final = re.search(r'  <!-- ================= Questions: more in the repository ================= -->.*?</section>\n', src, re.S).group(0)
-farewell_img_note = 'Thank you. Benny says thank you too, all knitted up.'
+farewell_img_note = 'Thank you, in English, Kiswahili, Somali (Mahadsanid), French, Spanish, Arabic (shukran) and Amharic. Benny says thank you too, all knitted up.'
 
 def chat(pairs, note, comment):
     msgs = ''
@@ -284,7 +284,7 @@ for icon, l1, l2, label, note in TAKES:
 
 # --- closing
 S.append(picture('festive-knitted.jpg', 'Lina in a knitted hat with Benny on her lap, a Santa figure and a snowman beside them', farewell_img_note,
-                 caption='Thank you! <em>Asante sana!</em><br><span class="am" lang="am">አመሰግናለሁ።</span>').replace('<div class="caption">', '<div class="caption farewell">'))
+                 caption='Thank you! <em>Asante sana!</em><br><span class="more">Mahadsanid! · Merci ! · ¡Gracias! · <span lang="ar" dir="rtl">!شكرًا</span> · <span lang="am">አመሰግናለሁ።</span></span>').replace('<div class="caption">', '<div class="caption farewell">'))
 S.append(final)
 
 css = '''  /* Live: the browser window is a link to the live site. */
